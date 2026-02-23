@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>weight Calculator</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        #container {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(150deg, rgb(0, 229, 255), rgb(29, 233, 182));
+        }
+
+        #main {
+            padding: 10px;
+            border: 2px solid rgb(144, 202, 249);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+            height: 400px;
+            width: 400px;
+            background-color: white;
+            font-size: 25px;
+        }
+
+        input {
+            margin-top: 10px;
+            padding: 5px;
+            width: 200px;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 10px 10px;
+            background-color: rgb(27, 126, 225);
+            color: white;
+            border-radius: 5px;
+            align-self: center;
+            border: none;
+        }
+
+        button:hover {
+            background-color: rgb(18, 96, 180);
+            cursor: pointer;
+        }
+
+        p {
+            margin-top: 20px;
+            font-size: 25px;
+            color: #555;
+        }
+
+        #heading {
+            font-size: 40px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: rgb(27, 126, 225);
+            text-align: center;
+        }
+
+        label {
+            color: rgb(51, 51, 51);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+        <div id="main">
+            <div id="heading">Weight Converter</div>
+            <div>
+                <label for="weight">Weight in kg: </label>
+                <input type="number" id="weight" placeholder="Enter weight in kg" required min="1">
+
+            </div>
+            <div><button onclick="convertWeight()">Convert to Pounds</button></div>
+            <p id="result"></p>
+        </div>
+
+</body>
+<script>
+    function convertWeight() {
+        let weight = document.getElementById("weight").value;
+
+        if (weight == "" || weight <= 0) {
+            document.getElementById("result").innerText = "Oops! Enter a valid weight 😊";
+        } else {
+            let pounds = weight * 2.20462;
+            document.getElementById("result").innerText = weight + " kg = " + pounds.toFixed(2) + " lb";
+        }
+    }
+</script>
+
+</html>
